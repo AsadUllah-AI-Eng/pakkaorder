@@ -36,6 +36,20 @@ pip install -r requirements-dev.txt
 Download the dataset from Kaggle (`zusmani/pakistans-largest-ecommerce-dataset`) and put
 `Pakistan Largest Ecommerce Dataset.csv` in `data/`.
 
+## Run the API
+
+From the repo root (with the venv active):
+
+```powershell
+uvicorn backend.app.main:app --reload
+```
+
+Then open http://127.0.0.1:8000/docs for the interactive API docs. All routes are under `/api`
+(`/api/health`, `/api/overview`, `POST /api/score`, `/api/cases`, `/api/metrics`, `/api/curves`,
+`/api/coefficients`, `/api/tree`, `/api/rules`, `/api/policies`, `/api/fairness`, `/api/eda`,
+`/api/cost/scenarios`, `POST /api/cost/simulate`). The API loads `artifacts/` once at startup and
+never retrains; no dataset is needed. If `frontend/dist` exists it is served at `/`.
+
 ## Run tests
 
 ```powershell
