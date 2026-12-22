@@ -56,11 +56,31 @@ RULE_TEXT = {
 }
 
 
+# Plain-English reason shown to the user when a rule fires (same order as RULE_TEXT)
+RULE_REASONS = {
+    "R1": "Customer refused at least half of 2+ earlier orders and the order is above Rs 2,500: "
+          "ask for advance payment",
+    "R2": "High risk and order above Rs 5,000: ask for advance payment",
+    "R3": "High risk: call the customer to confirm before dispatch",
+    "R4": "Customer refused at least half of 2+ earlier orders: call to confirm before dispatch",
+    "R5": "Medium risk, new customer and order above Rs 2,500: call to confirm before dispatch",
+    "R6": "Medium risk in a category where many orders fail: call to confirm before dispatch",
+    "R7": "Order of Rs 500 or less: a failure costs little, so dispatch",
+    "R8": "Loyal customer (3+ earlier orders, none failed): dispatch",
+    "R9": "No warning sign matched: dispatch",
+}
+
+
 def make_order(value: float, category: str, n_items: int, tenure: int, prior_orders: int,
-               prior_failed: int, discount: float = 0, month: int = 3, dayofweek: int = 2) -> dict:
-    """Build one hand-made order with all 13 features (6.2)."""
+               prior_failed: int, discount: float = 0, month: int = 3, dayofweek: int = 2,
+               total_qty: int | None = None, n_categories: int = 1) -> dict:
+    """Build one hand-made order with all 13 features (6.2).
+
+    `total_qty` defaults to `n_items` and `n_categories` to 1, as in the notebook's test cases.
+    """
     return {"order_value": value, "log_value": np.log1p(value), "discount_pct": 100 * discount / value,
-            "n_items": n_items, "total_qty": n_items, "n_categories": 1, "tenure_months": tenure,
+            "n_items": n_items, "total_qty": n_items if total_qty is None else total_qty,
+            "n_categories": n_categories, "tenure_months": tenure,
             "prior_orders": prior_orders, "prior_failed": prior_failed,
             "prior_fail_rate": prior_failed / prior_orders if prior_orders else 0.0,
             "new_customer": int(prior_orders == 0), "month": month, "dayofweek": dayofweek,
