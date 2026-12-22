@@ -1,0 +1,67 @@
+{
+ "rules": [
+  {
+   "rule": "R1",
+   "condition": "Repeat refuser (>=2 past orders, >=50% failed) and value > Rs 2,500",
+   "action": "ADVANCE_PAYMENT",
+   "orders": 984,
+   "failed_pct": 61.07723577235772
+  },
+  {
+   "rule": "R2",
+   "condition": "High risk and value > Rs 5,000",
+   "action": "ADVANCE_PAYMENT",
+   "orders": 3757,
+   "failed_pct": 57.9185520361991
+  },
+  {
+   "rule": "R3",
+   "condition": "High risk",
+   "action": "CONFIRM_CALL",
+   "orders": 3993,
+   "failed_pct": 49.88730277986476
+  },
+  {
+   "rule": "R4",
+   "condition": "Repeat refuser",
+   "action": "CONFIRM_CALL",
+   "orders": 974,
+   "failed_pct": 36.55030800821355
+  },
+  {
+   "rule": "R5",
+   "condition": "Medium risk, new customer and value > Rs 2,500",
+   "action": "CONFIRM_CALL",
+   "orders": 1178,
+   "failed_pct": 40.0679117147708
+  },
+  {
+   "rule": "R6",
+   "condition": "Medium risk and high-failure category",
+   "action": "CONFIRM_CALL",
+   "orders": 1984,
+   "failed_pct": 38.91129032258064
+  },
+  {
+   "rule": "R7",
+   "condition": "Value <= Rs 500",
+   "action": "DISPATCH",
+   "orders": 2391,
+   "failed_pct": 31.033040568799663
+  },
+  {
+   "rule": "R8",
+   "condition": "Loyal customer (>=3 past orders, none failed)",
+   "action": "DISPATCH",
+   "orders": 978,
+   "failed_pct": 20.245398773006134
+  },
+  {
+   "rule": "R9",
+   "condition": "Default",
+   "action": "DISPATCH",
+   "orders": 15100,
+   "failed_pct": 26.728476821192054
+  }
+ ]
+}

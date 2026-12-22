@@ -1,0 +1,102 @@
+{
+ "levels": 3,
+ "note": "numeric thresholds are on standardised features",
+ "nodes": [
+  {
+   "id": 0,
+   "depth": 0,
+   "samples": 149720,
+   "value_success_failed": [
+    0.5000000000002462,
+    0.5000000000013786
+   ],
+   "is_leaf": false,
+   "feature": "log_value",
+   "threshold": 0.3830699026584625,
+   "threshold_original": 7.60002707904687,
+   "left": 1,
+   "right": 326
+  },
+  {
+   "id": 1,
+   "depth": 1,
+   "samples": 107877,
+   "value_success_failed": [
+    0.5562507777782437,
+    0.4437492222231865
+   ],
+   "is_leaf": false,
+   "feature": "prior_fail_rate",
+   "threshold": 1.6185240745544434,
+   "threshold_original": 0.5913729086529608,
+   "left": 2,
+   "right": 243
+  },
+  {
+   "id": 2,
+   "depth": 2,
+   "samples": 99533,
+   "value_success_failed": [
+    0.5796790630098759,
+    0.420320936991422
+   ],
+   "is_leaf": false,
+   "feature": "main_category_Soghaat",
+   "threshold": 0.5
+  },
+  {
+   "id": 243,
+   "depth": 2,
+   "samples": 8344,
+   "value_success_failed": [
+    0.32786574730773405,
+    0.672134252692192
+   ],
+   "is_leaf": false,
+   "feature": "prior_failed",
+   "threshold": 0.15734697878360748,
+   "threshold_original": 23.50000021381786
+  },
+  {
+   "id": 326,
+   "depth": 1,
+   "samples": 41843,
+   "value_success_failed": [
+    0.37444735602348955,
+    0.6255526439770098
+   ],
+   "is_leaf": false,
+   "feature": "log_value",
+   "threshold": 1.9250023365020752,
+   "threshold_original": 9.862691624739305,
+   "left": 327,
+   "right": 492
+  },
+  {
+   "id": 327,
+   "depth": 2,
+   "samples": 35719,
+   "value_success_failed": [
+    0.41785789695253855,
+    0.5821421030477758
+   ],
+   "is_leaf": false,
+   "feature": "n_items",
+   "threshold": 0.9278445094823837,
+   "threshold_original": 2.4999999658161998
+  },
+  {
+   "id": 492,
+   "depth": 2,
+   "samples": 6124,
+   "value_success_failed": [
+    0.17237354466486318,
+    0.8276264553350798
+   ],
+   "is_leaf": false,
+   "feature": "log_value",
+   "threshold": 2.234003782272339,
+   "threshold_original": 10.316126937834866
+  }
+ ]
+}

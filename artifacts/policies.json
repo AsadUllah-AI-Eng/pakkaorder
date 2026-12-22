@@ -1,0 +1,37 @@
+{
+ "same_volume_cut": 0.5458041135013078,
+ "policies": [
+  {
+   "key": "expert_system",
+   "name": "Expert system (9 rules)",
+   "acted_pct": 41.06704106704107,
+   "failed_caught_pct": 56.13926840017629,
+   "good_burdened_pct": 32.5147544263279,
+   "advance_payment_pct": 15.128115128115127
+  },
+  {
+   "key": "same_volume",
+   "name": "Single cut-off, same volume (p >= 0.546)",
+   "acted_pct": 41.06704106704107,
+   "failed_caught_pct": 56.20978404583517,
+   "good_burdened_pct": 32.47474242272682,
+   "advance_payment_pct": 0.0
+  },
+  {
+   "key": "cutoff_0_5",
+   "name": "Single cut-off p >= 0.5",
+   "acted_pct": 59.03506812597722,
+   "failed_caught_pct": 72.19039224327898,
+   "good_burdened_pct": 51.5704711413424,
+   "advance_payment_pct": 0.0
+  },
+  {
+   "key": "dispatch_all",
+   "name": "Dispatch every order",
+   "acted_pct": 0.0,
+   "failed_caught_pct": 0.0,
+   "good_burdened_pct": 0.0,
+   "advance_payment_pct": 0.0
+  }
+ ]
+}

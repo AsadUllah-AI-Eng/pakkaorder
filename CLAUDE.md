@@ -15,9 +15,13 @@ system returns one action (DISPATCH / CONFIRM_CALL / ADVANCE_PAYMENT) plus the r
 - **Never invent, round up or "improve" a number.** If the app cannot reproduce a number, stop and report it.
 - Do not change the data cleaning, features, split, model settings, seed, risk cut-offs or rules.
 
+### Reference platform
+- Colab (Linux) is the reference: the committed artifacts are exported there and `tests/test_artifacts.py` checks them strictly.
+- Windows floating-point can move up to one order across a cut-off, so the local rebuild (`tests/test_pipeline.py`) allows ±1 order / ±0.0015 / ±0.15 pp on model-derived numbers only.
+
 ## 3. Environment (pinned – do not upgrade)
 - Python 3.13 in `.venv` (created with `py -3.13 -m venv .venv`).
-- `scikit-learn==1.9.1`, `pandas==2.2.3`, `numpy==2.4.6` exactly (same as Colab). `SEED = 42`.
+- `scikit-learn==1.9.1`, `pandas==2.2.3`, `numpy==2.4.6`, `scipy==1.16.3` exactly (same as Colab). `SEED = 42`.
 - Dataset: `data/Pakistan Largest Ecommerce Dataset.csv` (Kaggle: zusmani/pakistans-largest-ecommerce-dataset).
   The notebook downloads it with kagglehub; the app reads the local file instead. `data/` is git-ignored.
 - Node 24 for the frontend.

@@ -5,6 +5,7 @@ import sys
 import numpy as np
 import pandas as pd
 import pytest
+import scipy
 import sklearn
 
 from ml import config
@@ -16,10 +17,11 @@ def test_python_version() -> None:
 
 
 def test_library_versions() -> None:
-    """The three ML libraries must match the pinned versions exactly."""
+    """The four ML libraries must match the pinned versions exactly."""
     assert sklearn.__version__ == config.SKLEARN_VERSION
     assert pd.__version__ == config.PANDAS_VERSION
     assert np.__version__ == config.NUMPY_VERSION
+    assert scipy.__version__ == config.SCIPY_VERSION
 
 
 @pytest.mark.data

@@ -1,0 +1,355 @@
+{
+ "label": "Illustrative - assumed costs, not observed",
+ "assumptions": {
+  "call_cost": 20,
+  "margin": 0.1,
+  "L": "loss per failed shipment (Rs)",
+  "q": "share of called failures prevented",
+  "a": "share of good customers lost to advance payment"
+ },
+ "policy_names": {
+  "expert_system": "Expert system (9 rules)",
+  "same_volume": "Single cut-off, same volume (p >= 0.546)",
+  "cutoff_0_5": "Single cut-off p >= 0.5",
+  "dispatch_all": "Dispatch every order"
+ },
+ "scenarios": [
+  {
+   "L": 250,
+   "q": 0.1,
+   "a": 0.1,
+   "cost": {
+    "expert_system": 82.1,
+    "same_volume": 93.6,
+    "cutoff_0_5": 95.8,
+    "dispatch_all": 90.5
+   },
+   "rules_cheapest": true
+  },
+  {
+   "L": 250,
+   "q": 0.1,
+   "a": 0.2,
+   "cost": {
+    "expert_system": 93.5,
+    "same_volume": 93.6,
+    "cutoff_0_5": 95.8,
+    "dispatch_all": 90.5
+   },
+   "rules_cheapest": false
+  },
+  {
+   "L": 250,
+   "q": 0.1,
+   "a": 0.4,
+   "cost": {
+    "expert_system": 116.3,
+    "same_volume": 93.6,
+    "cutoff_0_5": 95.8,
+    "dispatch_all": 90.5
+   },
+   "rules_cheapest": false
+  },
+  {
+   "L": 250,
+   "q": 0.25,
+   "a": 0.1,
+   "cost": {
+    "expert_system": 77.8,
+    "same_volume": 86.0,
+    "cutoff_0_5": 86.0,
+    "dispatch_all": 90.5
+   },
+   "rules_cheapest": true
+  },
+  {
+   "L": 250,
+   "q": 0.25,
+   "a": 0.2,
+   "cost": {
+    "expert_system": 89.2,
+    "same_volume": 86.0,
+    "cutoff_0_5": 86.0,
+    "dispatch_all": 90.5
+   },
+   "rules_cheapest": false
+  },
+  {
+   "L": 250,
+   "q": 0.25,
+   "a": 0.4,
+   "cost": {
+    "expert_system": 112.0,
+    "same_volume": 86.0,
+    "cutoff_0_5": 86.0,
+    "dispatch_all": 90.5
+   },
+   "rules_cheapest": false
+  },
+  {
+   "L": 250,
+   "q": 0.4,
+   "a": 0.1,
+   "cost": {
+    "expert_system": 73.5,
+    "same_volume": 78.4,
+    "cutoff_0_5": 76.2,
+    "dispatch_all": 90.5
+   },
+   "rules_cheapest": true
+  },
+  {
+   "L": 250,
+   "q": 0.4,
+   "a": 0.2,
+   "cost": {
+    "expert_system": 84.9,
+    "same_volume": 78.4,
+    "cutoff_0_5": 76.2,
+    "dispatch_all": 90.5
+   },
+   "rules_cheapest": false
+  },
+  {
+   "L": 250,
+   "q": 0.4,
+   "a": 0.4,
+   "cost": {
+    "expert_system": 107.8,
+    "same_volume": 78.4,
+    "cutoff_0_5": 76.2,
+    "dispatch_all": 90.5
+   },
+   "rules_cheapest": false
+  },
+  {
+   "L": 400,
+   "q": 0.1,
+   "a": 0.1,
+   "cost": {
+    "expert_system": 121.4,
+    "same_volume": 144.9,
+    "cutoff_0_5": 146.2,
+    "dispatch_all": 144.8
+   },
+   "rules_cheapest": true
+  },
+  {
+   "L": 400,
+   "q": 0.1,
+   "a": 0.2,
+   "cost": {
+    "expert_system": 132.8,
+    "same_volume": 144.9,
+    "cutoff_0_5": 146.2,
+    "dispatch_all": 144.8
+   },
+   "rules_cheapest": true
+  },
+  {
+   "L": 400,
+   "q": 0.1,
+   "a": 0.4,
+   "cost": {
+    "expert_system": 155.6,
+    "same_volume": 144.9,
+    "cutoff_0_5": 146.2,
+    "dispatch_all": 144.8
+   },
+   "rules_cheapest": false
+  },
+  {
+   "L": 400,
+   "q": 0.25,
+   "a": 0.1,
+   "cost": {
+    "expert_system": 114.5,
+    "same_volume": 132.7,
+    "cutoff_0_5": 130.5,
+    "dispatch_all": 144.8
+   },
+   "rules_cheapest": true
+  },
+  {
+   "L": 400,
+   "q": 0.25,
+   "a": 0.2,
+   "cost": {
+    "expert_system": 125.9,
+    "same_volume": 132.7,
+    "cutoff_0_5": 130.5,
+    "dispatch_all": 144.8
+   },
+   "rules_cheapest": true
+  },
+  {
+   "L": 400,
+   "q": 0.25,
+   "a": 0.4,
+   "cost": {
+    "expert_system": 148.8,
+    "same_volume": 132.7,
+    "cutoff_0_5": 130.5,
+    "dispatch_all": 144.8
+   },
+   "rules_cheapest": false
+  },
+  {
+   "L": 400,
+   "q": 0.4,
+   "a": 0.1,
+   "cost": {
+    "expert_system": 107.6,
+    "same_volume": 120.5,
+    "cutoff_0_5": 114.8,
+    "dispatch_all": 144.8
+   },
+   "rules_cheapest": true
+  },
+  {
+   "L": 400,
+   "q": 0.4,
+   "a": 0.2,
+   "cost": {
+    "expert_system": 119.0,
+    "same_volume": 120.5,
+    "cutoff_0_5": 114.8,
+    "dispatch_all": 144.8
+   },
+   "rules_cheapest": false
+  },
+  {
+   "L": 400,
+   "q": 0.4,
+   "a": 0.4,
+   "cost": {
+    "expert_system": 141.9,
+    "same_volume": 120.5,
+    "cutoff_0_5": 114.8,
+    "dispatch_all": 144.8
+   },
+   "rules_cheapest": false
+  },
+  {
+   "L": 600,
+   "q": 0.1,
+   "a": 0.1,
+   "cost": {
+    "expert_system": 173.8,
+    "same_volume": 213.2,
+    "cutoff_0_5": 213.3,
+    "dispatch_all": 217.2
+   },
+   "rules_cheapest": true
+  },
+  {
+   "L": 600,
+   "q": 0.1,
+   "a": 0.2,
+   "cost": {
+    "expert_system": 185.2,
+    "same_volume": 213.2,
+    "cutoff_0_5": 213.3,
+    "dispatch_all": 217.2
+   },
+   "rules_cheapest": true
+  },
+  {
+   "L": 600,
+   "q": 0.1,
+   "a": 0.4,
+   "cost": {
+    "expert_system": 208.0,
+    "same_volume": 213.2,
+    "cutoff_0_5": 213.3,
+    "dispatch_all": 217.2
+   },
+   "rules_cheapest": true
+  },
+  {
+   "L": 600,
+   "q": 0.25,
+   "a": 0.1,
+   "cost": {
+    "expert_system": 163.5,
+    "same_volume": 194.9,
+    "cutoff_0_5": 189.8,
+    "dispatch_all": 217.2
+   },
+   "rules_cheapest": true
+  },
+  {
+   "L": 600,
+   "q": 0.25,
+   "a": 0.2,
+   "cost": {
+    "expert_system": 174.9,
+    "same_volume": 194.9,
+    "cutoff_0_5": 189.8,
+    "dispatch_all": 217.2
+   },
+   "rules_cheapest": true
+  },
+  {
+   "L": 600,
+   "q": 0.25,
+   "a": 0.4,
+   "cost": {
+    "expert_system": 197.7,
+    "same_volume": 194.9,
+    "cutoff_0_5": 189.8,
+    "dispatch_all": 217.2
+   },
+   "rules_cheapest": false
+  },
+  {
+   "L": 600,
+   "q": 0.4,
+   "a": 0.1,
+   "cost": {
+    "expert_system": 153.1,
+    "same_volume": 176.6,
+    "cutoff_0_5": 166.3,
+    "dispatch_all": 217.2
+   },
+   "rules_cheapest": true
+  },
+  {
+   "L": 600,
+   "q": 0.4,
+   "a": 0.2,
+   "cost": {
+    "expert_system": 164.6,
+    "same_volume": 176.6,
+    "cutoff_0_5": 166.3,
+    "dispatch_all": 217.2
+   },
+   "rules_cheapest": true
+  },
+  {
+   "L": 600,
+   "q": 0.4,
+   "a": 0.4,
+   "cost": {
+    "expert_system": 187.4,
+    "same_volume": 176.6,
+    "cutoff_0_5": 166.3,
+    "dispatch_all": 217.2
+   },
+   "rules_cheapest": false
+  }
+ ],
+ "rules_cheapest_count": 15,
+ "base_case": {
+  "L": 400,
+  "q": 0.25,
+  "a": 0.2,
+  "cost": {
+   "expert_system": 125.9,
+   "same_volume": 132.7,
+   "cutoff_0_5": 130.5,
+   "dispatch_all": 144.8
+  },
+  "rules_cheapest": true
+ }
+}
