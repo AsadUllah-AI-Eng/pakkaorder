@@ -14,3 +14,4 @@ PYTHON_VERSION: tuple[int, int] = (3, 13)
 SKLEARN_VERSION: str = "1.9.1"
 PANDAS_VERSION: str = "2.2.3"
 NUMPY_VERSION: str = "2.4.6"
+SCIPY_VERSION: str = "1.16.3"
