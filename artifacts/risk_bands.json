@@ -1,0 +1,11 @@
+{
+ "medium": 0.49296369395843515,
+ "high": 0.5994676823901189,
+ "basis": "median / 80th percentile of LR predictions on 2016-17 training",
+ "high_fail_categories": [
+  "Computing",
+  "Entertainment",
+  "Mobiles & Tablets",
+  "Others"
+ ]
+}

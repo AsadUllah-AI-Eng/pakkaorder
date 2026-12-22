@@ -1,0 +1,245 @@
+{
+ "overall_failed_pct": 31.684147156451765,
+ "by_category": [
+  {
+   "group": "Soghaat",
+   "orders": 12344,
+   "failed_pct": 12.7
+  },
+  {
+   "group": "Beauty & Grooming",
+   "orders": 16058,
+   "failed_pct": 21.4
+  },
+  {
+   "group": "Superstore",
+   "orders": 6206,
+   "failed_pct": 22.1
+  },
+  {
+   "group": "Books",
+   "orders": 856,
+   "failed_pct": 24.5
+  },
+  {
+   "group": "Home & Living",
+   "orders": 7982,
+   "failed_pct": 25.9
+  },
+  {
+   "group": "Health & Sports",
+   "orders": 7527,
+   "failed_pct": 26.4
+  },
+  {
+   "group": "Kids & Baby",
+   "orders": 5409,
+   "failed_pct": 29.3
+  },
+  {
+   "group": "Men's Fashion",
+   "orders": 42948,
+   "failed_pct": 31.6
+  },
+  {
+   "group": "School & Education",
+   "orders": 1268,
+   "failed_pct": 32.2
+  },
+  {
+   "group": "Women's Fashion",
+   "orders": 22877,
+   "failed_pct": 32.7
+  },
+  {
+   "group": "Appliances",
+   "orders": 13468,
+   "failed_pct": 36.2
+  },
+  {
+   "group": "Computing",
+   "orders": 4247,
+   "failed_pct": 39.8
+  },
+  {
+   "group": "Mobiles & Tablets",
+   "orders": 29468,
+   "failed_pct": 40.6
+  },
+  {
+   "group": "Unknown",
+   "orders": 3962,
+   "failed_pct": 42.9
+  },
+  {
+   "group": "Entertainment",
+   "orders": 4635,
+   "failed_pct": 51.8
+  },
+  {
+   "group": "Others",
+   "orders": 1804,
+   "failed_pct": 58.6
+  }
+ ],
+ "by_value_band": [
+  {
+   "group": "<=500",
+   "orders": 42867,
+   "failed_pct": 23.9
+  },
+  {
+   "group": "500-1k",
+   "orders": 37613,
+   "failed_pct": 28.1
+  },
+  {
+   "group": "1k-2.5k",
+   "orders": 57791,
+   "failed_pct": 30.0
+  },
+  {
+   "group": "2.5k-5k",
+   "orders": 15496,
+   "failed_pct": 36.8
+  },
+  {
+   "group": "5k-10k",
+   "orders": 9668,
+   "failed_pct": 40.6
+  },
+  {
+   "group": ">10k",
+   "orders": 17624,
+   "failed_pct": 54.5
+  }
+ ],
+ "by_history": [
+  {
+   "group": "1 New",
+   "orders": 86214,
+   "failed_pct": 32.4
+  },
+  {
+   "group": "2 Returning, 0% past failed",
+   "orders": 27337,
+   "failed_pct": 24.8
+  },
+  {
+   "group": "3 Returning, <50% past failed",
+   "orders": 44525,
+   "failed_pct": 26.5
+  },
+  {
+   "group": "4 Returning, >=50% past failed",
+   "orders": 22983,
+   "failed_pct": 47.3
+  }
+ ],
+ "by_month": [
+  {
+   "month": "2016-07",
+   "failed_pct": 29.08807482462977
+  },
+  {
+   "month": "2016-08",
+   "failed_pct": 32.5035025326005
+  },
+  {
+   "month": "2016-09",
+   "failed_pct": 28.018129377832718
+  },
+  {
+   "month": "2016-10",
+   "failed_pct": 27.371172516803583
+  },
+  {
+   "month": "2016-11",
+   "failed_pct": 22.055441229875317
+  },
+  {
+   "month": "2016-12",
+   "failed_pct": 26.199675931696376
+  },
+  {
+   "month": "2017-01",
+   "failed_pct": 24.908218017509178
+  },
+  {
+   "month": "2017-02",
+   "failed_pct": 30.688246385920802
+  },
+  {
+   "month": "2017-03",
+   "failed_pct": 29.86941731592231
+  },
+  {
+   "month": "2017-04",
+   "failed_pct": 27.008346374543557
+  },
+  {
+   "month": "2017-05",
+   "failed_pct": 38.1701712853363
+  },
+  {
+   "month": "2017-06",
+   "failed_pct": 44.69212497716061
+  },
+  {
+   "month": "2017-07",
+   "failed_pct": 32.2522271714922
+  },
+  {
+   "month": "2017-08",
+   "failed_pct": 34.90279063615924
+  },
+  {
+   "month": "2017-09",
+   "failed_pct": 51.30937880633374
+  },
+  {
+   "month": "2017-10",
+   "failed_pct": 50.03241841365897
+  },
+  {
+   "month": "2017-11",
+   "failed_pct": 33.30249157359064
+  },
+  {
+   "month": "2017-12",
+   "failed_pct": 31.334733626121825
+  },
+  {
+   "month": "2018-01",
+   "failed_pct": 34.19943820224719
+  },
+  {
+   "month": "2018-02",
+   "failed_pct": 33.40732519422864
+  },
+  {
+   "month": "2018-03",
+   "failed_pct": 37.21676737160121
+  },
+  {
+   "month": "2018-04",
+   "failed_pct": 37.330677290836654
+  },
+  {
+   "month": "2018-05",
+   "failed_pct": 40.423460696033096
+  },
+  {
+   "month": "2018-06",
+   "failed_pct": 36.97096887023435
+  },
+  {
+   "month": "2018-07",
+   "failed_pct": 37.01067615658363
+  },
+  {
+   "month": "2018-08",
+   "failed_pct": 31.33116883116883
+  }
+ ]
+}

@@ -1,0 +1,149 @@
+{
+ "data_counts": {
+  "raw_rows": 1048575,
+  "raw_columns": 26,
+  "empty_rows": 464051,
+  "item_rows": 584524,
+  "item_columns": 21,
+  "cod_item_rows": 272692,
+  "cod_orders": 183093,
+  "resolved_orders": 181953,
+  "final_orders": 181059,
+  "customers": 75436,
+  "failed_share": 0.31684147156451764
+ },
+ "split": {
+  "train": {
+   "orders": 149720,
+   "failed_share": 0.30738712262890727
+  },
+  "fit": {
+   "orders": 106696,
+   "failed_share": 0.2847904326310265
+  },
+  "validation": {
+   "orders": 43024,
+   "failed_share": 0.36342506507995537
+  },
+  "test": {
+   "orders": 31339,
+   "failed_share": 0.3620089983726347
+  }
+ },
+ "validation": [
+  {
+   "family": "LR",
+   "setting": "C=0.1",
+   "val_pr_auc": 0.5123576496496749
+  },
+  {
+   "family": "LR",
+   "setting": "C=1",
+   "val_pr_auc": 0.5122429865160519
+  },
+  {
+   "family": "DT",
+   "setting": "depth=4",
+   "val_pr_auc": 0.48626149415922815
+  },
+  {
+   "family": "DT",
+   "setting": "depth=6",
+   "val_pr_auc": 0.5129313066987393
+  },
+  {
+   "family": "DT",
+   "setting": "depth=8",
+   "val_pr_auc": 0.5179597237195136
+  },
+  {
+   "family": "DT",
+   "setting": "depth=10",
+   "val_pr_auc": 0.5242283679634716
+  },
+  {
+   "family": "DT",
+   "setting": "depth=12",
+   "val_pr_auc": 0.522255925073612
+  },
+  {
+   "family": "kNN",
+   "setting": "k=25",
+   "val_pr_auc": 0.5040792196187553
+  },
+  {
+   "family": "kNN",
+   "setting": "k=75",
+   "val_pr_auc": 0.5147253916792773
+  },
+  {
+   "family": "kNN",
+   "setting": "k=151",
+   "val_pr_auc": 0.5102873353525796
+  }
+ ],
+ "chosen": {
+  "LR": "C=0.1",
+  "DT": "depth=10",
+  "kNN": "k=75"
+ },
+ "cutoff": 0.5,
+ "test_metrics": {
+  "Dummy (stratified)": {
+   "Accuracy": 0.5530170075624621,
+   "Precision": 0.3609108952261569,
+   "Recall": 0.30453944468929045,
+   "F1": 0.33033750836600057,
+   "ROC-AUC": 0.4992738235750143,
+   "PR-AUC": 0.3616745826501948,
+   "Train PR-AUC": 0.3073069781018157,
+   "Flagged %": 30.546603273876
+  },
+  "Dummy (always 'failed')": {
+   "Accuracy": 0.3620089983726347,
+   "Precision": 0.3620089983726347,
+   "Recall": 1.0,
+   "F1": 0.531580920251148,
+   "ROC-AUC": 0.5,
+   "PR-AUC": 0.3620089983726347,
+   "Train PR-AUC": 0.30738712262890727,
+   "Flagged %": 100.0
+  },
+  "Logistic Regression": {
+   "Accuracy": 0.5703117521299339,
+   "Precision": 0.4426787741203178,
+   "Recall": 0.7219039224327898,
+   "F1": 0.5488172619446492,
+   "ROC-AUC": 0.6628801685900216,
+   "PR-AUC": 0.5407105870867985,
+   "Train PR-AUC": 0.4763717909287751,
+   "Flagged %": 59.03506812597722
+  },
+  "Decision Tree": {
+   "Accuracy": 0.5876064966974058,
+   "Precision": 0.4548056557330128,
+   "Recall": 0.7003085059497576,
+   "F1": 0.5514680363712084,
+   "ROC-AUC": 0.6595023196249311,
+   "PR-AUC": 0.5272141203066045,
+   "Train PR-AUC": 0.5479556534555944,
+   "Flagged %": 55.74204665113756
+  },
+  "k-NN": {
+   "Accuracy": 0.670346852165034,
+   "Precision": 0.6119205298013245,
+   "Recall": 0.24433671220802117,
+   "F1": 0.34922834645669293,
+   "ROC-AUC": 0.6507685205517583,
+   "PR-AUC": 0.5255845535362541,
+   "Train PR-AUC": 0.5674387951868086,
+   "Flagged %": 14.454832636650819
+  }
+ },
+ "lr_confusion_matrix": {
+  "TN": 9683,
+  "FP": 10311,
+  "FN": 3155,
+  "TP": 8190
+ }
+}

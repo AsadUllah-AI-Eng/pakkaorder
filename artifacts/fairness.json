@@ -1,0 +1,211 @@
+{
+ "rows": [
+  {
+   "attribute": "customer group",
+   "group": "New",
+   "orders": 16447,
+   "failed_pct": 36.63890071137593,
+   "failed_caught_pct": 48.67241951543312,
+   "good_burdened_pct": 28.73044813357643,
+   "good_prepay_pct": 9.874292294405528
+  },
+  {
+   "attribute": "customer group",
+   "group": "Returning",
+   "orders": 14892,
+   "failed_pct": 35.71716357775987,
+   "failed_caught_pct": 64.59860876104531,
+   "good_burdened_pct": 36.634283923534944,
+   "good_prepay_pct": 9.767053170375013
+  },
+  {
+   "attribute": "discount group",
+   "group": "Discounted",
+   "orders": 3139,
+   "failed_pct": 22.618668365721568,
+   "failed_caught_pct": 63.80281690140845,
+   "good_burdened_pct": 46.48003293536435,
+   "good_prepay_pct": 28.32441333882256
+  },
+  {
+   "attribute": "discount group",
+   "group": "Full price",
+   "orders": 28200,
+   "failed_pct": 37.712765957446805,
+   "failed_caught_pct": 55.627644569816646,
+   "good_burdened_pct": 30.58354682607458,
+   "good_prepay_pct": 7.2644463421577
+  },
+  {
+   "attribute": "value group",
+   "group": "<=Rs 1k",
+   "orders": 9582,
+   "failed_pct": 33.020246295136715,
+   "failed_caught_pct": 38.74841972187105,
+   "good_burdened_pct": 20.177625428482393,
+   "good_prepay_pct": 0.0
+  },
+  {
+   "attribute": "value group",
+   "group": ">Rs 5k",
+   "orders": 5721,
+   "failed_pct": 55.14770145079532,
+   "failed_caught_pct": 89.28684627575278,
+   "good_burdened_pct": 81.76149649259548,
+   "good_prepay_pct": 70.22603273577553
+  },
+  {
+   "attribute": "value group",
+   "group": "Rs 1k-5k",
+   "orders": 16036,
+   "failed_pct": 31.341980543776504,
+   "failed_caught_pct": 46.27934739355352,
+   "good_burdened_pct": 28.228882833787466,
+   "good_prepay_pct": 1.4713896457765667
+  },
+  {
+   "attribute": "main_category",
+   "group": "Appliances",
+   "orders": 3656,
+   "failed_pct": 38.211159737417944,
+   "failed_caught_pct": 70.2219040801718,
+   "good_burdened_pct": 44.62151394422311,
+   "good_prepay_pct": 23.50597609561753
+  },
+  {
+   "attribute": "main_category",
+   "group": "Beauty & Grooming",
+   "orders": 2342,
+   "failed_pct": 27.284372331340734,
+   "failed_caught_pct": 24.2566510172144,
+   "good_burdened_pct": 14.210217263652378,
+   "good_prepay_pct": 1.5267175572519085
+  },
+  {
+   "attribute": "main_category",
+   "group": "Books",
+   "orders": 149,
+   "failed_pct": 26.174496644295303,
+   "failed_caught_pct": 17.94871794871795,
+   "good_burdened_pct": 9.090909090909092,
+   "good_prepay_pct": 1.8181818181818181
+  },
+  {
+   "attribute": "main_category",
+   "group": "Computing",
+   "orders": 1093,
+   "failed_pct": 44.19030192131748,
+   "failed_caught_pct": 93.99585921325051,
+   "good_burdened_pct": 83.93442622950819,
+   "good_prepay_pct": 12.295081967213115
+  },
+  {
+   "attribute": "main_category",
+   "group": "Entertainment",
+   "orders": 1246,
+   "failed_pct": 52.32744783306581,
+   "failed_caught_pct": 98.15950920245399,
+   "good_burdened_pct": 94.44444444444444,
+   "good_prepay_pct": 44.612794612794616
+  },
+  {
+   "attribute": "main_category",
+   "group": "Health & Sports",
+   "orders": 2118,
+   "failed_pct": 25.07082152974504,
+   "failed_caught_pct": 19.397363465160076,
+   "good_burdened_pct": 7.0573408947700065,
+   "good_prepay_pct": 0.3780718336483932
+  },
+  {
+   "attribute": "main_category",
+   "group": "Home & Living",
+   "orders": 1568,
+   "failed_pct": 31.313775510204085,
+   "failed_caught_pct": 30.957230142566193,
+   "good_burdened_pct": 13.8347260909935,
+   "good_prepay_pct": 1.2999071494893222
+  },
+  {
+   "attribute": "main_category",
+   "group": "Kids & Baby",
+   "orders": 748,
+   "failed_pct": 34.75935828877005,
+   "failed_caught_pct": 33.46153846153846,
+   "good_burdened_pct": 17.008196721311474,
+   "good_prepay_pct": 2.6639344262295084
+  },
+  {
+   "attribute": "main_category",
+   "group": "Men's Fashion",
+   "orders": 6607,
+   "failed_pct": 31.739064628424394,
+   "failed_caught_pct": 26.70481640438722,
+   "good_burdened_pct": 14.34589800443459,
+   "good_prepay_pct": 0.5986696230598669
+  },
+  {
+   "attribute": "main_category",
+   "group": "Mobiles & Tablets",
+   "orders": 5005,
+   "failed_pct": 44.43556443556444,
+   "failed_caught_pct": 89.65827338129496,
+   "good_burdened_pct": 79.8633585041352,
+   "good_prepay_pct": 30.852211434735707
+  },
+  {
+   "attribute": "main_category",
+   "group": "Others",
+   "orders": 541,
+   "failed_pct": 85.95194085027727,
+   "failed_caught_pct": 96.34408602150538,
+   "good_burdened_pct": 94.73684210526316,
+   "good_prepay_pct": 0.0
+  },
+  {
+   "attribute": "main_category",
+   "group": "School & Education",
+   "orders": 201,
+   "failed_pct": 40.298507462686565,
+   "failed_caught_pct": 33.333333333333336,
+   "good_burdened_pct": 20.0,
+   "good_prepay_pct": 0.8333333333333334
+  },
+  {
+   "attribute": "main_category",
+   "group": "Soghaat",
+   "orders": 399,
+   "failed_pct": 20.050125313283207,
+   "failed_caught_pct": 21.25,
+   "good_burdened_pct": 10.344827586206897,
+   "good_prepay_pct": 0.9404388714733543
+  },
+  {
+   "attribute": "main_category",
+   "group": "Superstore",
+   "orders": 986,
+   "failed_pct": 25.557809330628807,
+   "failed_caught_pct": 27.77777777777778,
+   "good_burdened_pct": 11.989100817438691,
+   "good_prepay_pct": 0.9536784741144414
+  },
+  {
+   "attribute": "main_category",
+   "group": "Unknown",
+   "orders": 107,
+   "failed_pct": 97.19626168224299,
+   "failed_caught_pct": 79.8076923076923,
+   "good_burdened_pct": 33.333333333333336,
+   "good_prepay_pct": 0.0
+  },
+  {
+   "attribute": "main_category",
+   "group": "Women's Fashion",
+   "orders": 4573,
+   "failed_pct": 33.89459873168598,
+   "failed_caught_pct": 38.12903225806452,
+   "good_burdened_pct": 24.41283493218657,
+   "good_prepay_pct": 4.498842209725439
+  }
+ ]
+}
