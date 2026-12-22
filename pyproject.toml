@@ -1,0 +1,14 @@
+[project]
+name = "pakkaorder"
+version = "0.1.0"
+requires-python = ">=3.13,<3.14"
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+extend-exclude = ["docs", "frontend"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+markers = ["data: needs the Kaggle CSV in data/ (skipped when it is missing)"]
