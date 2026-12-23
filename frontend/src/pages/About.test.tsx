@@ -11,6 +11,12 @@ describe('About page (loaded lazily through the router)', () => {
     mockApi()
     renderWithClient(<MemoryRouter initialEntries={['/about']}><App /></MemoryRouter>)
     expect(await screen.findByText('151/151')).toBeInTheDocument()
+    expect(screen.getByText('Research question:').closest('p')).toHaveTextContent(
+      'Research question: To what extent can interpretable machine-learning models, combined with a rule-based ' +
+      'expert system, identify failed cash-on-delivery orders in Pakistani e-commerce and support fair, ' +
+      'explainable dispatch decisions?',
+    )
+    expect(screen.getByText(/Sellers \(fewer wasted shipments\), customers .* couriers .* the marketplace/)).toBeInTheDocument()
     expect(screen.getByText(/Asad Ullah \(70202130\)/)).toBeInTheDocument()
     expect(screen.getByText(/Dr Muhammad Umar Nasir/)).toBeInTheDocument()
     expect(screen.getByText(/recommendation – the seller decides/)).toBeInTheDocument()

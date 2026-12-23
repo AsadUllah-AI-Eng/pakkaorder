@@ -20,9 +20,9 @@ export function About() {
         description="Decision Tree and Logistic Regression Order-Cancellation Prediction and a Rule-Based Order-Verification Expert System for Cash-on-Delivery E-Commerce in Pakistan"
       >
         <p className="text-sm">
-          <span className="font-medium">Research question:</span> can a simple failure-risk model plus a small rule base
-          tell a cash-on-delivery seller which orders to dispatch, which to confirm by phone and which to ask for advance
-          payment – and catch failed orders without burdening good customers more than a single cut-off would?
+          <span className="font-medium">Research question:</span> To what extent can interpretable machine-learning
+          models, combined with a rule-based expert system, identify failed cash-on-delivery orders in Pakistani
+          e-commerce and support fair, explainable dispatch decisions?
         </p>
         <a
           href={REPO} target="_blank" rel="noreferrer"
