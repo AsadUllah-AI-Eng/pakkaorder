@@ -1,0 +1,32 @@
+{
+ "illustrative": true,
+ "label": "Illustrative - assumed costs, not observed",
+ "L": 400.0,
+ "q": 0.25,
+ "a": 0.2,
+ "call_cost": 20.0,
+ "margin": 0.1,
+ "costs": [
+  {
+   "key": "expert_system",
+   "name": "Expert system (9 rules)",
+   "cost_per_order": 125.92313077634897
+  },
+  {
+   "key": "same_volume",
+   "name": "Single cut-off, same volume (p >= 0.546)",
+   "cost_per_order": 132.6685599412872
+  },
+  {
+   "key": "cutoff_0_5",
+   "name": "Single cut-off p >= 0.5",
+   "cost_per_order": 130.4770413861323
+  },
+  {
+   "key": "dispatch_all",
+   "name": "Dispatch every order",
+   "cost_per_order": 144.80359934905388
+  }
+ ],
+ "cheapest": "expert_system"
+}

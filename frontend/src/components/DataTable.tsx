@@ -17,9 +17,11 @@ interface DataTableProps<T> {
   rows: T[]
   rowKey: (row: T) => string
   caption?: string
+  /** Extra classes for one row, e.g. to highlight the chosen model. */
+  rowClassName?: (row: T) => string | undefined
 }
 
-export function DataTable<T>({ columns, rows, rowKey, caption }: DataTableProps<T>) {
+export function DataTable<T>({ columns, rows, rowKey, caption, rowClassName }: DataTableProps<T>) {
   const align = (c: Column<T>) => (c.align === 'right' ? 'text-right tabular-nums' : '')
   return (
     <Table>
@@ -40,7 +42,7 @@ export function DataTable<T>({ columns, rows, rowKey, caption }: DataTableProps<
           </TableRow>
         ) : (
           rows.map((r) => (
-            <TableRow key={rowKey(r)}>
+            <TableRow key={rowKey(r)} className={rowClassName?.(r)}>
               {columns.map((c) => (
                 <TableCell key={c.header} className={cn(align(c))}>{c.cell(r)}</TableCell>
               ))}

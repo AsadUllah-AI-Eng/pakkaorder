@@ -1,6 +1,7 @@
 /** TanStack Query hooks: one per endpoint. The artifacts never change while the API runs. */
-import { useMutation, useQuery } from '@tanstack/react-query'
+import { keepPreviousData, useMutation, useQuery } from '@tanstack/react-query'
 import { api } from './client'
+import type { SimulateRequest } from './types'
 
 export const useHealth = () => useQuery({ queryKey: ['health'], queryFn: api.health })
 export const useOverview = () => useQuery({ queryKey: ['overview'], queryFn: api.overview })
@@ -19,5 +20,11 @@ export const useCostScenarios = () =>
 
 /** Score one order (POST /api/score). */
 export const useScore = () => useMutation({ mutationFn: api.score })
-/** Illustrative cost per order for your own L, q, a (POST /api/cost/simulate). */
-export const useCostSimulate = () => useMutation({ mutationFn: api.costSimulate })
+/** Illustrative cost per order for your own L, q, a (POST /api/cost/simulate), cached per L/q/a.
+ *  The last answer stays on screen while a new slider value loads. */
+export const useCostSimulate = (costs: SimulateRequest) =>
+  useQuery({
+    queryKey: ['cost', 'simulate', costs.L, costs.q, costs.a],
+    queryFn: () => api.costSimulate(costs),
+    placeholderData: keepPreviousData,
+  })

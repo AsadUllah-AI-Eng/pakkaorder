@@ -12,6 +12,9 @@ export interface Health {
   versions: Record<string, string>
   versions_match_pins: boolean
   artifacts: string[]
+  /** CLAUDE.md section 5 numbers the loaded artifacts reproduce (checked at API startup). */
+  checks_passed: number
+  checks_total: number
 }
 
 export interface Overview {
