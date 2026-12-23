@@ -59,10 +59,13 @@ export function AppLayout() {
 
   return (
     <div className="min-h-dvh lg:grid lg:grid-cols-[15rem_1fr]">
-      <aside className="sticky top-0 hidden h-dvh flex-col gap-6 border-r bg-sidebar p-3 lg:flex">
-        <Brand />
-        <NavLinks />
-      </aside>
+      {/* Background on the full-height grid column, so it reaches the page bottom; the nav itself stays sticky */}
+      <div className="hidden border-r bg-sidebar lg:block">
+        <aside className="sticky top-0 flex h-dvh flex-col gap-6 p-3">
+          <Brand />
+          <NavLinks />
+        </aside>
+      </div>
 
       <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
         <SheetContent side="left" className="w-64 gap-6 bg-sidebar p-3">

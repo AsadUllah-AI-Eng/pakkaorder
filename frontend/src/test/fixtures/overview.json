@@ -1,0 +1,124 @@
+{
+  "data_funnel": {
+    "raw_rows": 1048575,
+    "raw_columns": 26,
+    "empty_rows": 464051,
+    "item_rows": 584524,
+    "item_columns": 21,
+    "cod_item_rows": 272692,
+    "cod_orders": 183093,
+    "resolved_orders": 181953,
+    "final_orders": 181059,
+    "customers": 75436
+  },
+  "failed_pct": {
+    "all": 31.684147156451765,
+    "train": 30.738712262890726,
+    "fit": 28.47904326310265,
+    "validation": 36.34250650799554,
+    "test": 36.20089983726347
+  },
+  "split_orders": {
+    "train": 149720,
+    "fit": 106696,
+    "validation": 43024,
+    "test": 31339
+  },
+  "chosen": {
+    "LR": "C=0.1",
+    "DT": "depth=10",
+    "kNN": "k=75"
+  },
+  "cutoff": 0.5,
+  "risk_bands": {
+    "medium": 0.49296369395843515,
+    "high": 0.5994676823901189
+  },
+  "test_metrics": {
+    "Dummy (stratified)": {
+      "Accuracy": 0.5530170075624621,
+      "Precision": 0.3609108952261569,
+      "Recall": 0.30453944468929045,
+      "F1": 0.33033750836600057,
+      "ROC-AUC": 0.4992738235750143,
+      "PR-AUC": 0.3616745826501948,
+      "Train PR-AUC": 0.3073069781018157,
+      "Flagged %": 30.546603273876
+    },
+    "Dummy (always 'failed')": {
+      "Accuracy": 0.3620089983726347,
+      "Precision": 0.3620089983726347,
+      "Recall": 1.0,
+      "F1": 0.531580920251148,
+      "ROC-AUC": 0.5,
+      "PR-AUC": 0.3620089983726347,
+      "Train PR-AUC": 0.30738712262890727,
+      "Flagged %": 100.0
+    },
+    "Logistic Regression": {
+      "Accuracy": 0.5703117521299339,
+      "Precision": 0.4426787741203178,
+      "Recall": 0.7219039224327898,
+      "F1": 0.5488172619446492,
+      "ROC-AUC": 0.6628801685900216,
+      "PR-AUC": 0.5407105870867985,
+      "Train PR-AUC": 0.4763717909287751,
+      "Flagged %": 59.03506812597722
+    },
+    "Decision Tree": {
+      "Accuracy": 0.5876064966974058,
+      "Precision": 0.4548056557330128,
+      "Recall": 0.7003085059497576,
+      "F1": 0.5514680363712084,
+      "ROC-AUC": 0.6595023196249311,
+      "PR-AUC": 0.5272141203066045,
+      "Train PR-AUC": 0.5479556534555944,
+      "Flagged %": 55.74204665113756
+    },
+    "k-NN": {
+      "Accuracy": 0.670346852165034,
+      "Precision": 0.6119205298013245,
+      "Recall": 0.24433671220802117,
+      "F1": 0.34922834645669293,
+      "ROC-AUC": 0.6507685205517583,
+      "PR-AUC": 0.5255845535362541,
+      "Train PR-AUC": 0.5674387951868086,
+      "Flagged %": 14.454832636650819
+    }
+  },
+  "policies": [
+    {
+      "key": "expert_system",
+      "name": "Expert system (9 rules)",
+      "acted_pct": 41.06704106704107,
+      "failed_caught_pct": 56.13926840017629,
+      "good_burdened_pct": 32.5147544263279,
+      "advance_payment_pct": 15.128115128115127
+    },
+    {
+      "key": "same_volume",
+      "name": "Single cut-off, same volume (p >= 0.546)",
+      "acted_pct": 41.06704106704107,
+      "failed_caught_pct": 56.20978404583517,
+      "good_burdened_pct": 32.47474242272682,
+      "advance_payment_pct": 0.0
+    },
+    {
+      "key": "cutoff_0_5",
+      "name": "Single cut-off p >= 0.5",
+      "acted_pct": 59.03506812597722,
+      "failed_caught_pct": 72.19039224327898,
+      "good_burdened_pct": 51.5704711413424,
+      "advance_payment_pct": 0.0
+    },
+    {
+      "key": "dispatch_all",
+      "name": "Dispatch every order",
+      "acted_pct": 0.0,
+      "failed_caught_pct": 0.0,
+      "good_burdened_pct": 0.0,
+      "advance_payment_pct": 0.0
+    }
+  ],
+  "limitation": "One marketplace, 2016-2018 data, moderate model skill (test PR-AUC 0.541 vs 0.362 for a no-skill baseline)."
+}

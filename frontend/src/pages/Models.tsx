@@ -44,7 +44,8 @@ export function Models() {
         <PrCurves data={curves.data} />
         <ConfusionMatrix cm={m.lr_confusion_matrix} cutoff={m.cutoff} model={best.model} />
       </div>
-      <div className="grid gap-6 lg:grid-cols-5">
+      {/* auto column: the tuning table always gets its full width, the chart takes the rest */}
+      <div className="grid gap-6 lg:grid-cols-[auto_minmax(0,1fr)]">
         <Validation rows={m.validation} chosen={m.chosen} />
         <Coefficients rows={coefs.data.coefficients} intercept={coefs.data.intercept} />
       </div>
@@ -226,7 +227,7 @@ function ConfusionMatrix({ cm, cutoff, model }: { cm: Metrics['lr_confusion_matr
                     >
                       <p className="text-lg font-semibold tabular-nums">{fmtInt(cm[k])}</p>
                       <p className="text-xs tabular-nums">{k} · {fmtPct(share)}</p>
-                      <p className="mt-0.5 text-[11px] text-muted-foreground">{meaning}</p>
+                      <p className="mt-0.5 text-[11px]">{meaning}</p>
                     </td>
                   )
                 })}
@@ -243,7 +244,7 @@ function Validation({ rows, chosen }: { rows: ValidationScore[]; chosen: Record<
   const isChosen = (r: ValidationScore) => chosen[r.family] === r.setting
   return (
     <SectionCard
-      className="lg:col-span-2"
+      className="lg:w-min"
       title="Validation tuning"
       description="Fit on Jul 2016–Jun 2017, scored on Jul–Dec 2017. The chosen setting of each model is marked."
     >
@@ -274,7 +275,6 @@ function Coefficients({ rows, intercept }: { rows: Coefficient[]; intercept: num
   const bottom = data[data.length - 1]
   return (
     <ChartCard
-      className="lg:col-span-3"
       title="What moves the risk (LR coefficients)"
       description="Log-odds change per 1 standard deviation (numbers) or for being in a category. Red raises the failure risk, blue lowers it."
       table={

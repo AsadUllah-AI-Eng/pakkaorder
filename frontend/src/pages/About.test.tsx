@@ -21,6 +21,7 @@ describe('About page (loaded lazily through the router)', () => {
     expect(screen.getByText(/Dr Muhammad Umar Nasir/)).toBeInTheDocument()
     expect(screen.getByText(/recommendation – the seller decides/)).toBeInTheDocument()
     expect(screen.getByText(/scikit-learn 1\.9\.1/)).toHaveTextContent('the pinned versions')
+    expect(screen.getByText('Version 1.0.0')).toBeInTheDocument()
     expect(screen.getByRole('link', { name: /Source code on GitHub/ })).toHaveAttribute('href', 'https://github.com/AsadUllah-AI-Eng/pakkaorder')
   })
 })

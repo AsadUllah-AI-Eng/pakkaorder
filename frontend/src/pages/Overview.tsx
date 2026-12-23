@@ -2,7 +2,7 @@
 import { Fragment } from 'react'
 import { motion, useReducedMotion } from 'motion/react'
 import {
-  ArrowRight, Brain, CircleAlert, Info, ListChecks, Package, ShoppingCart, TestTube2,
+  ArrowRight, Brain, CircleAlert, FlaskConical, Info, ListChecks, Package, ShoppingCart,
 } from 'lucide-react'
 import { Bar, BarChart, LabelList, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import { useOverview } from '@/api/hooks'
@@ -79,7 +79,7 @@ function Kpis({ data }: { data: OverviewData }) {
         label="Test set (held out)"
         value={fmtInt(data.split_orders.test)}
         hint={`orders · ${fmtPct(data.failed_pct.test)} failed`}
-        icon={TestTube2}
+        icon={FlaskConical}
       />
     </section>
   )
@@ -253,7 +253,7 @@ function ExpertSystemResult({ data }: { data: OverviewData }) {
 
 function Stat({ label, value }: { label: string; value: string }) {
   return (
-    <div className="flex flex-col-reverse gap-0.5">
+    <div className="flex flex-col-reverse justify-end gap-0.5">
       <dt className="text-xs text-muted-foreground">{label}</dt>
       <dd className="text-2xl font-semibold tracking-tight tabular-nums">{value}</dd>
     </div>

@@ -65,7 +65,7 @@
     --card-foreground: oklch(0.21 0.02 255);
     --popover: oklch(1 0 0);
     --popover-foreground: oklch(0.21 0.02 255);
-    --primary: oklch(0.52 0.17 255);
+    --primary: oklch(0.47 0.17 255); /* 0.47: 4.5:1 for primary text on its 15 % tint (axe) */
     --primary-foreground: oklch(0.985 0 0);
     --secondary: oklch(0.955 0.006 255);
     --secondary-foreground: oklch(0.25 0.02 255);
@@ -91,9 +91,9 @@
     --sidebar-accent-foreground: oklch(0.21 0.02 255);
     --sidebar-border: oklch(0.905 0.008 255);
     --sidebar-ring: oklch(0.52 0.17 255);
-    --dispatch: oklch(0.52 0.13 155);
-    --confirm: oklch(0.55 0.13 65);
-    --advance: oklch(0.55 0.19 15);
+    --dispatch: oklch(0.46 0.12 155);
+    --confirm: oklch(0.49 0.12 65);
+    --advance: oklch(0.5 0.19 15);
     /* Multi-series charts: dataviz reference slots 1-4 (CVD-validated, fixed order) */
     --series-1: #257de0;
     --series-2: #f47230;

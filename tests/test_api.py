@@ -1,12 +1,15 @@
 """API tests: run against the committed artifacts, no dataset needed (runs in CI)."""
 
 import itertools
+import json
+import tomllib
 from collections.abc import Iterator
 
 import pytest
 from fastapi.testclient import TestClient
 
 from backend.app.main import app
+from ml import config
 from ml import expert_system as es
 from ml.expected import expected
 
@@ -148,3 +151,10 @@ def test_every_get_route_ok(client: TestClient) -> None:
     """Every analytics route answers 200 (its response model validates the artifact)."""
     for r in GET_ROUTES:
         assert client.get(r).status_code == 200, r
+
+
+def test_versions_match() -> None:
+    """One release number: pyproject.toml, the FastAPI app and the frontend package.json."""
+    py = tomllib.loads((config.ROOT / "pyproject.toml").read_text(encoding="utf-8"))
+    js = json.loads((config.ROOT / "frontend" / "package.json").read_text(encoding="utf-8"))
+    assert py["project"]["version"] == app.version == js["version"] == "1.0.0"
