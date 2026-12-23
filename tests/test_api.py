@@ -1,11 +1,13 @@
 """API tests: run against the committed artifacts, no dataset needed (runs in CI)."""
 
+import itertools
 from collections.abc import Iterator
 
 import pytest
 from fastapi.testclient import TestClient
 
 from backend.app.main import app
+from ml import expert_system as es
 from ml.expected import expected
 
 GET_ROUTES = ["/api/health", "/api/overview", "/api/cases", "/api/metrics", "/api/curves",
@@ -58,6 +60,39 @@ def test_score_cases(client: TestClient, case: str) -> None:
         assert body[f] == e[f"case.{case}.{f}"][0]
     assert body["single_cutoff_0_5"] == row["single_cutoff_0_5"]
     assert body["reason"] and len(body["top_contributions"]) == 5
+
+
+@pytest.mark.parametrize("case", ["A", "B", "C", "D", "startup"])
+def test_score_trace_cases(client: TestClient, case: str) -> None:
+    """The trace's fired rule is the returned rule; earlier rules failed, later ones not checked."""
+    cases = client.get("/api/cases").json()
+    row = cases["startup"] if case == "startup" else next(
+        c for c in cases["cases"] if c["name"].startswith(f"{case}:"))
+    body = client.post("/api/score", json=row["inputs"]).json()
+    trace = body["trace"]
+    assert [t["rule"] for t in trace] == [f"R{i}" for i in range(1, 10)]
+    fired = [t for t in trace if t["status"] == "fired"]
+    assert len(fired) == 1 and fired[0]["rule"] == body["rule"] == expected()[f"case.{case}.rule"][0]
+    assert fired[0]["action"] == body["action"] and all(p["value"] for p in fired[0]["parts"])
+    i = trace.index(fired[0])
+    for t in trace[:i]:
+        assert t["status"] == "not_matched" and not all(p["value"] for p in t["parts"])
+    for t in trace[i + 1:]:
+        assert t["status"] == "not_checked" and all(p["value"] is None for p in t["parts"])
+
+
+def test_trace_never_disagrees_with_expert_system() -> None:
+    """On a grid over every rule threshold, rule_trace fires the rule expert_system returns."""
+    medium, high = 0.493, 0.599
+    grid = itertools.product([0.2, medium, 0.55, high, 0.9],  # p: low / medium / high edges
+                             [300, 500, 501, 2500, 2501, 5000, 5001],  # order value
+                             [(0, 0), (1, 1), (2, 0), (2, 1), (3, 0), (3, 1), (4, 3)],
+                             ["Books", "Mobiles & Tablets"])
+    for p, value, (prior, failed), cat in grid:
+        order = es.make_order(value, cat, 1, 0, prior, failed)
+        action, rule, _ = es.expert_system(order, p, medium, high)
+        fired = [t for t in es.rule_trace(order, p, medium, high) if t["status"] == "fired"]
+        assert [(t["rule"], t["action"]) for t in fired] == [(rule, action)], (p, value, prior, cat)
 
 
 def test_cost_simulate_base_case(client: TestClient) -> None:

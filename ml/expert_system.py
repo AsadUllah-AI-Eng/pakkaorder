@@ -43,6 +43,46 @@ def expert_system(order: dict, p: float, medium_risk: float, high_risk: float
     return "DISPATCH", "R9", risk
 
 
+def rule_trace(order: dict, p: float, medium_risk: float, high_risk: float) -> list[dict]:
+    """Walk R1..R9 as expert_system() does and record every condition part.
+
+    The tests below are the same expressions as in expert_system() (kept verbatim from the
+    notebook); tests/test_api.py checks on a grid of orders that both always pick the same rule.
+    Status: "fired" (first match, it decides), "not_matched", or "not_checked" (after the fired
+    rule; its parts are None because they were never evaluated).
+    """
+    risk = "high" if p >= high_risk else ("medium" if p >= medium_risk else "low")
+    repeat_refuser = order["prior_orders"] >= 2 and order["prior_fail_rate"] >= 0.5
+    refuser = ("Repeat refuser: 2+ earlier orders, at least half failed", repeat_refuser)
+    high = (f"High risk (p >= {high_risk:.3f})", risk == "high")
+    medium = (f"Medium risk ({medium_risk:.3f} <= p < {high_risk:.3f})", risk == "medium")
+    over_2500 = ("Order value > Rs 2,500", order["order_value"] > 2500)
+    parts = {
+        "R1": [refuser, over_2500],
+        "R2": [high, ("Order value > Rs 5,000", order["order_value"] > 5000)],
+        "R3": [high],
+        "R4": [refuser],
+        "R5": [medium, ("New customer (no earlier orders)", order["new_customer"] == 1), over_2500],
+        "R6": [medium, ("Category with many failures", order["main_category"] in HIGH_FAIL_CATEGORIES)],
+        "R7": [("Order value <= Rs 500", order["order_value"] <= 500)],
+        "R8": [("3+ earlier orders", order["prior_orders"] >= 3),
+               ("None of them failed", order["prior_failed"] == 0)],
+        "R9": [("No earlier rule matched (default)", True)],
+    }
+    trace, fired = [], False
+    for rule_id, conds in parts.items():
+        matched = not fired and all(ok for _, ok in conds)
+        trace.append({"rule": rule_id, "condition": RULE_TEXT[rule_id], "action": RULE_ACTION[rule_id],
+                      "parts": [{"text": t, "value": None if fired else bool(ok)} for t, ok in conds],
+                      "status": "not_checked" if fired else ("fired" if matched else "not_matched")})
+        fired = fired or matched
+    return trace
+
+
+RULE_ACTION = {"R1": "ADVANCE_PAYMENT", "R2": "ADVANCE_PAYMENT", "R3": "CONFIRM_CALL",
+               "R4": "CONFIRM_CALL", "R5": "CONFIRM_CALL", "R6": "CONFIRM_CALL",
+               "R7": "DISPATCH", "R8": "DISPATCH", "R9": "DISPATCH"}
+
 RULE_TEXT = {
     "R1": "Repeat refuser (>=2 past orders, >=50% failed) and value > Rs 2,500",
     "R2": "High risk and value > Rs 5,000",

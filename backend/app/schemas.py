@@ -64,6 +64,23 @@ class Contribution(BaseModel):
     contribution: float
 
 
+class TracePart(BaseModel):
+    """One part of a rule's condition; value is None when the rule was not checked."""
+
+    text: str
+    value: bool | None
+
+
+class TraceStep(BaseModel):
+    """One rule as the expert system walked it (R1..R9, stops at the first match)."""
+
+    rule: str
+    condition: str
+    action: Action
+    parts: list[TracePart]
+    status: Literal["fired", "not_matched", "not_checked"]
+
+
 class ScoreResponse(BaseModel):
     """Model risk, the expert-system decision and, for comparison, the single cut-off decision."""
 
@@ -74,6 +91,7 @@ class ScoreResponse(BaseModel):
     reason: str
     single_cutoff_0_5: Action = Field(description="Decision of the plain rule p >= 0.5")
     top_contributions: list[Contribution]
+    trace: list[TraceStep] = Field(description="R1..R9 in order; the 'fired' step is `rule`")
 
 
 class Case(BaseModel):
