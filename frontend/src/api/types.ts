@@ -51,6 +51,21 @@ export interface Contribution {
   contribution: number
 }
 
+/** One part of a rule's condition; value is null when the rule was not checked. */
+export interface TracePart {
+  text: string
+  value: boolean | null
+}
+
+/** One rule as the expert system walked it (R1..R9, stops at the first match). */
+export interface TraceStep {
+  rule: string
+  condition: string
+  action: Action
+  parts: TracePart[]
+  status: 'fired' | 'not_matched' | 'not_checked'
+}
+
 export interface ScoreResponse {
   p: number
   band: Band
@@ -59,6 +74,8 @@ export interface ScoreResponse {
   reason: string
   single_cutoff_0_5: Action
   top_contributions: Contribution[]
+  /** R1..R9 in order; the "fired" step is `rule`. */
+  trace: TraceStep[]
 }
 
 export interface Case {

@@ -133,18 +133,19 @@ def contributions(order: dict, top: int = 5) -> list[dict]:
 def score(req: s.ScoreRequest) -> dict:
     """Score one order: LR failure probability, risk band, the rule that fired and its action.
 
-    Also returns the plain cut-off decision (p >= 0.5) and the five features that moved the
-    log-odds most. `main_category` must be one of the categories in /api/rules (422 otherwise).
+    Also returns the plain cut-off decision (p >= 0.5), the five features that moved the
+    log-odds most, and the rule trace (R1..R9, each condition part, fired / not checked). `main_category` must be one of the categories in /api/rules (422 otherwise).
     """
     if req.main_category not in A["categories"]:
         raise HTTPException(422, f"main_category must be one of {A['categories']}")
     order = to_order(req)
     p = es.score_order(A["lr"], order)
-    action, rule, band = es.expert_system(order, p, A["risk_bands"]["medium"],
-                                          A["risk_bands"]["high"])
+    medium, high = A["risk_bands"]["medium"], A["risk_bands"]["high"]
+    action, rule, band = es.expert_system(order, p, medium, high)
     return {"p": p, "band": band, "rule": rule, "action": action, "reason": es.RULE_REASONS[rule],
             "single_cutoff_0_5": "CONFIRM_CALL" if p >= 0.5 else "DISPATCH",
-            "top_contributions": contributions(order)}
+            "top_contributions": contributions(order),
+            "trace": es.rule_trace(order, p, medium, high)}
 
 
 @app.get("/api/cases", response_model=s.Cases)
