@@ -11,6 +11,21 @@ DISPATCH, CONFIRM_CALL or ADVANCE_PAYMENT – and shows which rule fired. Data: 
 never invented or rounded up; tests assert them against the notebook output. Cost figures are
 illustrative (assumed costs, not observed).
 
+## Download for Windows
+
+1. Open the [**Releases** page](https://github.com/AsadUllah-AI-Eng/pakkaorder/releases/latest) and download `PakkaOrder-windows.zip` from the latest release.
+2. Unzip it anywhere (for example your Desktop).
+3. Run `PakkaOrder\PakkaOrder.exe`. A window opens with the full app; closing it stops the app.
+
+**Requirements:** Windows 10 or 11, 64-bit, with the Microsoft Edge **WebView2 runtime** (already
+installed on most Windows 10/11 PCs; otherwise get it free from Microsoft). No Python, no dataset
+and no internet connection are needed.
+
+**SmartScreen:** the app is not code-signed, so Windows may show "Windows protected your PC". Click
+**More info -> Run anyway**.
+
+To build the exe yourself see [docs/DESKTOP.md](docs/DESKTOP.md).
+
 ## Folder layout
 
 | Folder | Contents |
