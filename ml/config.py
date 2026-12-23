@@ -1,8 +1,10 @@
 """Project-wide constants: paths, random seed and pinned library versions."""
 
+import sys
 from pathlib import Path
 
-ROOT: Path = Path(__file__).resolve().parents[1]
+# Inside the PyInstaller bundle the data files (artifacts/, frontend/dist) sit in sys._MEIPASS.
+ROOT: Path = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parents[1]))
 DATA_DIR: Path = ROOT / "data"
 DATA_CSV: Path = DATA_DIR / "Pakistan Largest Ecommerce Dataset.csv"
 ARTIFACTS_DIR: Path = ROOT / "artifacts"
