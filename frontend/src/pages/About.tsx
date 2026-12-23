@@ -7,6 +7,7 @@ import { BadgeCheck, ExternalLink, FolderGit2, Scale, ShieldCheck, TriangleAlert
 import { useHealth, useOverview } from '@/api/hooks'
 import { SectionCard } from '@/components/SectionCard'
 import { Skeleton } from '@/components/ui/skeleton'
+import { version } from '../../package.json'
 
 const REPO = 'https://github.com/AsadUllah-AI-Eng/pakkaorder'
 const DATASET = 'https://www.kaggle.com/datasets/zusmani/pakistans-largest-ecommerce-dataset'
@@ -24,12 +25,15 @@ export function About() {
           models, combined with a rule-based expert system, identify failed cash-on-delivery orders in Pakistani
           e-commerce and support fair, explainable dispatch decisions?
         </p>
-        <a
-          href={REPO} target="_blank" rel="noreferrer"
-          className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-primary hover:underline"
-        >
-          <FolderGit2 aria-hidden className="size-4" /> Source code on GitHub <ExternalLink aria-hidden className="size-3.5" />
-        </a>
+        <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
+          <a
+            href={REPO} target="_blank" rel="noreferrer"
+            className="inline-flex items-center gap-2 font-medium text-primary hover:underline"
+          >
+            <FolderGit2 aria-hidden className="size-4" /> Source code on GitHub <ExternalLink aria-hidden className="size-3.5" />
+          </a>
+          <span className="text-muted-foreground">Version {version}</span>
+        </div>
       </SectionCard>
 
       <SectionCard title="Course project">
@@ -44,7 +48,7 @@ export function About() {
       <SectionCard title="Data">
         <p className="text-sm">
           Usmani, Z. <em>Pakistan’s Largest E-Commerce Dataset</em> [Data set]. Kaggle.{' '}
-          <a href={DATASET} target="_blank" rel="noreferrer" className="text-primary hover:underline">
+          <a href={DATASET} target="_blank" rel="noreferrer" className="text-primary underline underline-offset-2">
             kaggle.com/datasets/zusmani/pakistans-largest-ecommerce-dataset
           </a>
         </p>

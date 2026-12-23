@@ -71,7 +71,7 @@ async def lifespan(_: FastAPI) -> AsyncIterator[None]:
     A.clear()
 
 
-app = FastAPI(title="PakkaOrder API", version="0.1.0", lifespan=lifespan,
+app = FastAPI(title="PakkaOrder API", version="1.0.0", lifespan=lifespan,
               description="COD order-failure risk (Logistic Regression) + 9-rule expert system. "
                           "Numbers come from the Colab notebook's exported artifacts.")
 app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:5173"],

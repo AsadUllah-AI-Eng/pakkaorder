@@ -5,7 +5,9 @@ function Table({ className, ...props }: React.ComponentProps<"table">) {
   return (
     <div
       data-slot="table-container"
-      className="relative w-full overflow-x-auto"
+      // tabIndex: a table that scrolls sideways must be reachable by keyboard (axe scrollable-region-focusable)
+      tabIndex={0}
+      className="relative w-full overflow-x-auto rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring"
     >
       <table
         data-slot="table"

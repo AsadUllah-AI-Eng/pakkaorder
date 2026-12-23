@@ -1,0 +1,109 @@
+{
+  "cases": [
+    {
+      "name": "A: new customer, Rs 45,000 phone",
+      "inputs": {
+        "order_value": 45000.0,
+        "discount_pct": 0.0,
+        "n_items": 1,
+        "total_qty": 1,
+        "n_categories": 1,
+        "main_category": "Mobiles & Tablets",
+        "tenure_months": 0,
+        "prior_orders": 0,
+        "prior_failed": 0,
+        "month": 3,
+        "dayofweek": 2
+      },
+      "p": 0.7262233379257859,
+      "band": "high",
+      "rule": "R2",
+      "action": "ADVANCE_PAYMENT",
+      "single_cutoff_0_5": "CONFIRM_CALL"
+    },
+    {
+      "name": "B: loyal customer, Rs 1,200 kurta, 6 past orders, none failed",
+      "inputs": {
+        "order_value": 1200.0,
+        "discount_pct": 0.0,
+        "n_items": 1,
+        "total_qty": 1,
+        "n_categories": 1,
+        "main_category": "Women's Fashion",
+        "tenure_months": 14,
+        "prior_orders": 6,
+        "prior_failed": 0,
+        "month": 3,
+        "dayofweek": 2
+      },
+      "p": 0.5058026811548816,
+      "band": "medium",
+      "rule": "R8",
+      "action": "DISPATCH",
+      "single_cutoff_0_5": "CONFIRM_CALL"
+    },
+    {
+      "name": "C: returning, Rs 3,500 appliance, 3 of 4 past orders failed",
+      "inputs": {
+        "order_value": 3500.0,
+        "discount_pct": 0.0,
+        "n_items": 1,
+        "total_qty": 1,
+        "n_categories": 1,
+        "main_category": "Appliances",
+        "tenure_months": 8,
+        "prior_orders": 4,
+        "prior_failed": 3,
+        "month": 3,
+        "dayofweek": 2
+      },
+      "p": 0.7422645148084501,
+      "band": "high",
+      "rule": "R1",
+      "action": "ADVANCE_PAYMENT",
+      "single_cutoff_0_5": "CONFIRM_CALL"
+    },
+    {
+      "name": "D: new customer, Rs 450 beauty item",
+      "inputs": {
+        "order_value": 450.0,
+        "discount_pct": 0.0,
+        "n_items": 1,
+        "total_qty": 1,
+        "n_categories": 1,
+        "main_category": "Beauty & Grooming",
+        "tenure_months": 0,
+        "prior_orders": 0,
+        "prior_failed": 0,
+        "month": 3,
+        "dayofweek": 2
+      },
+      "p": 0.3818641197295643,
+      "band": "low",
+      "rule": "R7",
+      "action": "DISPATCH",
+      "single_cutoff_0_5": "DISPATCH"
+    }
+  ],
+  "startup": {
+    "name": "New COD order: Rs 8,500 appliance, customer with 1 earlier order that failed",
+    "inputs": {
+      "order_value": 8500.0,
+      "discount_pct": 0.0,
+      "n_items": 1,
+      "total_qty": 1,
+      "n_categories": 1,
+      "main_category": "Appliances",
+      "tenure_months": 2,
+      "prior_orders": 1,
+      "prior_failed": 1,
+      "month": 3,
+      "dayofweek": 2
+    },
+    "p": 0.80849424869593,
+    "band": "high",
+    "rule": "R2",
+    "action": "ADVANCE_PAYMENT",
+    "single_cutoff_0_5": "CONFIRM_CALL"
+  }
+}
