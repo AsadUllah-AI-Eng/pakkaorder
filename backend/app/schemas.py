@@ -16,6 +16,8 @@ class Health(BaseModel):
     versions: dict[str, str]
     versions_match_pins: bool
     artifacts: list[str]
+    checks_passed: int = Field(description="CLAUDE.md section 5 numbers the artifacts reproduce")
+    checks_total: int
 
 
 class Overview(BaseModel):

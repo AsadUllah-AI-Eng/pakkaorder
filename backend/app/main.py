@@ -22,6 +22,7 @@ from fastapi.responses import FileResponse
 from backend.app import schemas as s
 from ml import config
 from ml import expert_system as es
+from ml.expected import compare
 
 DIST = config.ROOT / "frontend" / "dist"
 LIMITATION = ("One marketplace, 2016-2018 data, moderate model skill "
@@ -57,6 +58,8 @@ def load_artifacts(folder: Path = config.ARTIFACTS_DIR) -> dict:
     art["te"] = te
     art["policy_actions"], _ = es.build_policies(te)
     art["categories"] = art["lr"][0].named_transformers_["cat"].categories_[0].tolist()
+    # Same check as tests/test_artifacts.py: every CLAUDE.md section 5 number vs the artifacts
+    art["checks"] = compare(art)
     return art
 
 
@@ -78,7 +81,7 @@ app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:5173"],
 # ---------- status ----------
 @app.get("/api/health", response_model=s.Health)
 def health() -> dict:
-    """Service status, installed versions of the pinned libraries and the loaded artifact files."""
+    """Service status, pinned library versions, loaded artifact files and notebook checks passed."""
     versions = {"python": ".".join(map(str, sys.version_info[:3])), "scikit-learn": sklearn.__version__,
                 "pandas": pd.__version__, "numpy": np.__version__, "scipy": scipy.__version__}
     pins = (config.SKLEARN_VERSION, config.PANDAS_VERSION, config.NUMPY_VERSION,
@@ -86,7 +89,8 @@ def health() -> dict:
     match = (sys.version_info[:2] == config.PYTHON_VERSION
              and tuple(list(versions.values())[1:]) == pins)
     return {"status": "ok", "versions": versions, "versions_match_pins": match,
-            "artifacts": A["files"]}
+            "artifacts": A["files"], "checks_passed": sum(ok for *_, ok in A["checks"]),
+            "checks_total": len(A["checks"])}
 
 
 @app.get("/api/overview", response_model=s.Overview)

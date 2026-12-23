@@ -1,0 +1,29 @@
+{
+ "status": "ok",
+ "versions": {
+  "python": "3.13.17",
+  "scikit-learn": "1.9.1",
+  "pandas": "2.2.3",
+  "numpy": "2.4.6",
+  "scipy": "1.16.3"
+ },
+ "versions_match_pins": true,
+ "artifacts": [
+  "cost_scenarios.json",
+  "dt_model.joblib",
+  "eda.json",
+  "fairness.json",
+  "lr_coefficients.json",
+  "lr_model.joblib",
+  "metrics.json",
+  "policies.json",
+  "pr_curves.json",
+  "risk_bands.json",
+  "rules.json",
+  "test_cases.json",
+  "test_scores.csv.gz",
+  "tree_top.json"
+ ],
+ "checks_passed": 151,
+ "checks_total": 151
+}

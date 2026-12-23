@@ -31,6 +31,7 @@ def test_health(client: TestClient) -> None:
     assert {"lr_model.joblib", "dt_model.joblib", "test_scores.csv.gz",
             "metrics.json"} <= set(body["artifacts"])
     assert body["versions"]["scikit-learn"] == "1.9.1"
+    assert body["checks_passed"] == body["checks_total"] == len(expected())
 
 
 def test_overview_counts(client: TestClient) -> None:

@@ -1,0 +1,145 @@
+{
+ "intercept": -0.02796983331123845,
+ "coefficients": [
+  {
+   "feature": "main_category_Soghaat",
+   "label": "Category: Soghaat",
+   "coef": -0.8233694143423461
+  },
+  {
+   "feature": "main_category_Beauty & Grooming",
+   "label": "Category: Beauty & Grooming",
+   "coef": -0.40752834892212786
+  },
+  {
+   "feature": "main_category_Superstore",
+   "label": "Category: Superstore",
+   "coef": -0.2814166603170152
+  },
+  {
+   "feature": "prior_orders",
+   "label": "Earlier orders",
+   "coef": -0.27640562138948294
+  },
+  {
+   "feature": "n_items",
+   "label": "Number of items",
+   "coef": -0.2130937324907074
+  },
+  {
+   "feature": "main_category_Home & Living",
+   "label": "Category: Home & Living",
+   "coef": -0.20509092971476908
+  },
+  {
+   "feature": "main_category_Books",
+   "label": "Category: Books",
+   "coef": -0.18663900787615245
+  },
+  {
+   "feature": "main_category_Health & Sports",
+   "label": "Category: Health & Sports",
+   "coef": -0.1448742799317381
+  },
+  {
+   "feature": "n_categories",
+   "label": "Number of categories",
+   "coef": -0.11090982247445712
+  },
+  {
+   "feature": "discount_pct",
+   "label": "Discount %",
+   "coef": -0.08848686829912925
+  },
+  {
+   "feature": "dayofweek",
+   "label": "Day of week",
+   "coef": -0.049529117200625875
+  },
+  {
+   "feature": "main_category_Appliances",
+   "label": "Category: Appliances",
+   "coef": -0.02771220759607761
+  },
+  {
+   "feature": "month",
+   "label": "Month",
+   "coef": -0.01376867497577782
+  },
+  {
+   "feature": "main_category_Women's Fashion",
+   "label": "Category: Women's Fashion",
+   "coef": 0.014523456779637477
+  },
+  {
+   "feature": "total_qty",
+   "label": "Total quantity",
+   "coef": 0.016250948627530314
+  },
+  {
+   "feature": "main_category_Kids & Baby",
+   "label": "Category: Kids & Baby",
+   "coef": 0.05537835957365927
+  },
+  {
+   "feature": "tenure_months",
+   "label": "Customer tenure (months)",
+   "coef": 0.06093359469548038
+  },
+  {
+   "feature": "main_category_Men's Fashion",
+   "label": "Category: Men's Fashion",
+   "coef": 0.09047286477954261
+  },
+  {
+   "feature": "main_category_Mobiles & Tablets",
+   "label": "Category: Mobiles & Tablets",
+   "coef": 0.12069499445066066
+  },
+  {
+   "feature": "new_customer",
+   "label": "New customer",
+   "coef": 0.1806271363816954
+  },
+  {
+   "feature": "main_category_School & Education",
+   "label": "Category: School & Education",
+   "coef": 0.18708805212001653
+  },
+  {
+   "feature": "prior_failed",
+   "label": "Earlier failed orders",
+   "coef": 0.22134744759803815
+  },
+  {
+   "feature": "main_category_Computing",
+   "label": "Category: Computing",
+   "coef": 0.2458775208406944
+  },
+  {
+   "feature": "main_category_Unknown",
+   "label": "Category: Unknown",
+   "coef": 0.26806531835850045
+  },
+  {
+   "feature": "log_value",
+   "label": "Order value",
+   "coef": 0.29615277540949964
+  },
+  {
+   "feature": "prior_fail_rate",
+   "label": "Earlier failure rate",
+   "coef": 0.34057673927532034
+  },
+  {
+   "feature": "main_category_Entertainment",
+   "label": "Category: Entertainment",
+   "coef": 0.3930794050656032
+  },
+  {
+   "feature": "main_category_Others",
+   "label": "Category: Others",
+   "coef": 0.6767094695993846
+  }
+ ]
+}

@@ -1,0 +1,123 @@
+{
+ "cutoff": 0.5,
+ "test_metrics": [
+  {
+   "model": "Dummy (stratified)",
+   "accuracy": 0.5530170075624621,
+   "precision": 0.3609108952261569,
+   "recall": 0.30453944468929045,
+   "f1": 0.33033750836600057,
+   "roc_auc": 0.4992738235750143,
+   "pr_auc": 0.3616745826501948,
+   "train_pr_auc": 0.3073069781018157,
+   "flagged_pct": 30.546603273876
+  },
+  {
+   "model": "Dummy (always 'failed')",
+   "accuracy": 0.3620089983726347,
+   "precision": 0.3620089983726347,
+   "recall": 1.0,
+   "f1": 0.531580920251148,
+   "roc_auc": 0.5,
+   "pr_auc": 0.3620089983726347,
+   "train_pr_auc": 0.30738712262890727,
+   "flagged_pct": 100.0
+  },
+  {
+   "model": "Logistic Regression",
+   "accuracy": 0.5703117521299339,
+   "precision": 0.4426787741203178,
+   "recall": 0.7219039224327898,
+   "f1": 0.5488172619446492,
+   "roc_auc": 0.6628801685900216,
+   "pr_auc": 0.5407105870867985,
+   "train_pr_auc": 0.4763717909287751,
+   "flagged_pct": 59.03506812597722
+  },
+  {
+   "model": "Decision Tree",
+   "accuracy": 0.5876064966974058,
+   "precision": 0.4548056557330128,
+   "recall": 0.7003085059497576,
+   "f1": 0.5514680363712084,
+   "roc_auc": 0.6595023196249311,
+   "pr_auc": 0.5272141203066045,
+   "train_pr_auc": 0.5479556534555944,
+   "flagged_pct": 55.74204665113756
+  },
+  {
+   "model": "k-NN",
+   "accuracy": 0.670346852165034,
+   "precision": 0.6119205298013245,
+   "recall": 0.24433671220802117,
+   "f1": 0.34922834645669293,
+   "roc_auc": 0.6507685205517583,
+   "pr_auc": 0.5255845535362541,
+   "train_pr_auc": 0.5674387951868086,
+   "flagged_pct": 14.454832636650819
+  }
+ ],
+ "lr_confusion_matrix": {
+  "TN": 9683,
+  "FP": 10311,
+  "FN": 3155,
+  "TP": 8190
+ },
+ "validation": [
+  {
+   "family": "LR",
+   "setting": "C=0.1",
+   "val_pr_auc": 0.5123576496496749
+  },
+  {
+   "family": "LR",
+   "setting": "C=1",
+   "val_pr_auc": 0.5122429865160519
+  },
+  {
+   "family": "DT",
+   "setting": "depth=4",
+   "val_pr_auc": 0.48626149415922815
+  },
+  {
+   "family": "DT",
+   "setting": "depth=6",
+   "val_pr_auc": 0.5129313066987393
+  },
+  {
+   "family": "DT",
+   "setting": "depth=8",
+   "val_pr_auc": 0.5179597237195136
+  },
+  {
+   "family": "DT",
+   "setting": "depth=10",
+   "val_pr_auc": 0.5242283679634716
+  },
+  {
+   "family": "DT",
+   "setting": "depth=12",
+   "val_pr_auc": 0.522255925073612
+  },
+  {
+   "family": "kNN",
+   "setting": "k=25",
+   "val_pr_auc": 0.5040792196187553
+  },
+  {
+   "family": "kNN",
+   "setting": "k=75",
+   "val_pr_auc": 0.5147253916792773
+  },
+  {
+   "family": "kNN",
+   "setting": "k=151",
+   "val_pr_auc": 0.5102873353525796
+  }
+ ],
+ "chosen": {
+  "LR": "C=0.1",
+  "DT": "depth=10",
+  "kNN": "k=75"
+ }
+}
